@@ -1,0 +1,1098 @@
+<title>World EconoLink Engine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    color-scheme: light;
+    --paper:      #f3f3ee;
+    --surface:    #ffffff;
+    --surface-2:  #fbfbf6;
+    --ink:        #16181c;
+    --ink-soft:   #4a4d55;
+    --muted:      #84868c;
+    --hairline:   #dedcd0;
+    --rule:       #c7c5b7;
+    --jp:         #2d3a66;
+    --jp-soft:    #6472a3;
+    --jp-tint:    #e8eaf1;
+    --us:         #a85a2c;
+    --us-soft:    #cf8c5c;
+    --us-tint:    #f3e8dd;
+    --up:         #2a78d6;
+    --down:       #e34948;
+    --shadow:     rgba(22,24,28,0.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --paper:      #131315;
+      --surface:    #1b1b1d;
+      --surface-2:  #1f2023;
+      --ink:        #f2f1ec;
+      --ink-soft:   #c6c5bc;
+      --muted:      #8f9096;
+      --hairline:   #302f2f;
+      --rule:       #46453f;
+      --jp:         #8b98cf;
+      --jp-soft:    #5c6796;
+      --jp-tint:    #22273a;
+      --us:         #e29a67;
+      --us-soft:    #a97142;
+      --us-tint:    #382a1e;
+      --up:         #3987e5;
+      --down:       #e66767;
+      --shadow:     rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:      #131315;
+    --surface:    #1b1b1d;
+    --surface-2:  #1f2023;
+    --ink:        #f2f1ec;
+    --ink-soft:   #c6c5bc;
+    --muted:      #8f9096;
+    --hairline:   #302f2f;
+    --rule:       #46453f;
+    --jp:         #8b98cf;
+    --jp-soft:    #5c6796;
+    --jp-tint:    #22273a;
+    --us:         #e29a67;
+    --us-soft:    #a97142;
+    --us-tint:    #382a1e;
+    --up:         #3987e5;
+    --down:       #e66767;
+    --shadow:     rgba(0,0,0,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:840px;
+    margin:0 auto;
+    padding:clamp(28px,6vw,72px) clamp(18px,5vw,40px) 100px;
+  }
+  h1,h2,h3{
+    font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    color:var(--ink);
+    text-wrap:balance;
+    margin:0;
+  }
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;}
+  a{color:var(--jp);}
+  :root[data-theme="dark"] a, @media (prefers-color-scheme:dark){ a{color:var(--jp);} }
+
+  /* ---------- cover ---------- */
+  .cover{
+    padding-bottom:40px;
+    border-bottom:1.5px solid var(--rule);
+    margin-bottom:44px;
+  }
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--jp);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1.5px;background:var(--jp);display:inline-block;
+  }
+  .cover h1{
+    font-size:clamp(30px,5.4vw,46px);
+    font-weight:700;
+    line-height:1.28;
+    letter-spacing:.01em;
+  }
+  .cover .subtitle{
+    margin-top:14px;
+    font-size:clamp(15px,2vw,17px);
+    color:var(--ink-soft);
+    max-width:60ch;
+    line-height:1.85;
+  }
+  .cover .meta{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .cover .meta b{color:var(--ink-soft);font-weight:600;}
+  .badgebar{
+    margin-top:24px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border-radius:3px;
+    border:1px solid var(--hairline);
+    color:var(--ink-soft);
+    background:var(--surface-2);
+    letter-spacing:.02em;
+  }
+  .badge.jp{color:var(--jp);border-color:var(--jp-soft);background:var(--jp-tint);}
+  .badge.us{color:var(--us);border-color:var(--us-soft);background:var(--us-tint);}
+
+  /* ---------- abstract ---------- */
+  .abstract{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-left:3px solid var(--jp);
+    padding:24px 26px;
+    border-radius:2px;
+    margin-bottom:48px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.95;
+  }
+  .abstract .label{
+    font-family:"Shippori Mincho",serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--ink);
+    display:block;
+    margin-bottom:10px;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{
+    margin-bottom:56px;
+  }
+  .toc h2{font-size:13px;letter-spacing:.1em;color:var(--muted);font-family:"JetBrains Mono",monospace;font-weight:600;margin-bottom:14px;text-transform:uppercase;}
+  .toc ol{
+    list-style:none;margin:0;padding:0;
+    columns:2;
+    column-gap:32px;
+  }
+  .toc li{
+    break-inside:avoid;
+    font-size:14px;
+    padding:6px 0;
+    border-bottom:1px dotted var(--hairline);
+    display:flex;
+    gap:8px;
+  }
+  .toc li a{color:var(--ink-soft);text-decoration:none;}
+  .toc li a:hover{color:var(--jp);}
+  .toc .num{color:var(--jp);font-family:"JetBrains Mono",monospace;font-size:12.5px;min-width:20px;}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:58px;scroll-margin-top:20px;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding-bottom:12px;
+    border-bottom:1.5px solid var(--rule);
+    margin-bottom:22px;
+  }
+  .sec-head .n{
+    font-family:"Shippori Mincho",serif;
+    font-size:15px;
+    color:var(--jp);
+    font-weight:700;
+  }
+  .sec-head h2{font-size:clamp(19px,2.6vw,23px);font-weight:700;}
+  h3{
+    font-size:16px;
+    font-weight:600;
+    margin:30px 0 12px;
+    color:var(--ink);
+  }
+  h3 .n{color:var(--jp);font-family:"JetBrains Mono",monospace;font-size:13px;margin-right:8px;}
+  p{margin:0 0 15px;font-size:15.5px;text-align:justify;}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--ink);font-weight:700;}
+  .lede{font-size:16.5px;color:var(--ink-soft);}
+
+  /* ---------- figure / table wrappers ---------- */
+  figure{margin:26px 0 30px;}
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:6px;
+    padding:22px;
+    box-shadow:0 1px 2px var(--shadow);
+  }
+  figcaption{
+    margin-top:12px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  figcaption b{color:var(--ink-soft);font-weight:600;}
+  svg{max-width:100%;height:auto;display:block;}
+  svg text{fill:currentColor;font-family:"JetBrains Mono",monospace;}
+
+  .table-wrap{overflow-x:auto;margin:22px 0 28px;border:1px solid var(--hairline);border-radius:6px;}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--surface);}
+  caption{caption-side:top;text-align:left;font-size:12px;color:var(--muted);padding:10px 14px;font-family:"JetBrains Mono",monospace;letter-spacing:.02em;border-bottom:1px solid var(--hairline);background:var(--surface-2);}
+  th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--hairline);white-space:nowrap;}
+  thead th{
+    font-family:"JetBrains Mono",monospace;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    text-transform:uppercase;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--rule);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  td.num, th.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;}
+  td.wrap{white-space:normal;min-width:220px;}
+  .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:1px 6px;border-radius:3px;}
+  .tag.jp{color:var(--jp);background:var(--jp-tint);}
+  .tag.us{color:var(--us);background:var(--us-tint);}
+
+  /* ---------- equations ---------- */
+  .eq{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    margin:22px 0;padding:18px 22px;
+    background:var(--surface-2);
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    overflow-x:auto;
+  }
+  .eq .formula{font-family:"JetBrains Mono",monospace;font-size:14.5px;color:var(--ink);white-space:nowrap;}
+  .eq .tag-n{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:13px;flex-shrink:0;}
+  .eqnote{font-size:12.5px;color:var(--muted);margin-top:-14px;margin-bottom:24px;}
+
+  /* ---------- callouts ---------- */
+  .callout{
+    display:flex;gap:14px;
+    padding:16px 18px;
+    border-radius:4px;
+    border:1px solid var(--hairline);
+    background:var(--surface-2);
+    margin:22px 0;
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.8;
+  }
+  .callout .mark{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--jp);flex-shrink:0;}
+  .callout.warn .mark{color:var(--down);}
+  .code-quote{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;
+    background:var(--surface-2);
+    border-left:3px solid var(--muted);
+    padding:12px 16px;
+    color:var(--ink-soft);
+    margin:16px 0;
+    white-space:pre-wrap;
+  }
+
+  /* ---------- charts ---------- */
+  .chart-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:640px){ .chart-grid{grid-template-columns:1fr;} }
+  .chart-card{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:6px;
+    padding:16px 16px 8px;
+    position:relative;
+  }
+  .chart-title{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:2px;font-family:"JetBrains Mono",monospace;letter-spacing:.02em;}
+  .chart-unit{font-size:11px;color:var(--muted);margin-bottom:8px;}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--ink-soft);margin-top:4px;padding-left:2px;}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .legend i{width:12px;height:2.5px;border-radius:2px;display:inline-block;}
+  .tooltip{
+    position:absolute;pointer-events:none;
+    background:var(--ink);color:var(--paper);
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;line-height:1.6;
+    padding:6px 9px;border-radius:4px;
+    opacity:0;transform:translate(-50%,-110%);
+    transition:opacity .08s;white-space:nowrap;z-index:5;
+  }
+  :root[data-theme="dark"] .tooltip, @media (prefers-color-scheme:dark){ .tooltip{background:var(--surface-2);color:var(--ink);border:1px solid var(--hairline);} }
+
+  /* ---------- scenario chips ---------- */
+  .scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:6px;overflow:hidden;margin:22px 0 28px;}
+  .scen .cell{background:var(--surface);padding:14px 16px;}
+  .scen .k{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .scen .v{font-size:14px;color:var(--ink);font-weight:600;}
+  .scen .v small{font-weight:400;color:var(--ink-soft);}
+
+  footer{
+    margin-top:70px;padding-top:22px;border-top:1px solid var(--hairline);
+    font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="cover">
+    <div class="eyebrow">Working Note · v1 · Macro-econometric System</div>
+    <h1>World EconoLink Engine</h1>
+    <div class="subtitle">連立方程式マクロ計量モデルによる日本経済・米国経済の月次予測エンジン ―― データ基盤、標準化OLS方程式群、ブロック再帰的動学構造の全体解説</div>
+    <div class="meta">
+      <span><b>対象コードベース</b> World_EconoLink_Engine_v1</span>
+      <span><b>作成日</b> 2026年9月9日</span>
+      <span><b>種別</b> 技術総集編</span>
+    </div>
+    <div class="badgebar">
+      <span class="badge jp">JP方程式 19本</span>
+      <span class="badge us">US方程式 9本</span>
+      <span class="badge">計算ステップ ①〜⑳</span>
+      <span class="badge">月次頻度</span>
+      <span class="badge">推定手法: 標準化OLS</span>
+    </div>
+  </div>
+
+  <div class="abstract">
+    <span class="label">要旨</span>
+    本稿は、日本経済を予測するマクロ計量モデル「World EconoLink Engine」(開発コード名 MacroEconoLink Engine、現行版 v1) の設計思想・データ基盤・統計的推定方法・動学的シミュレーション機構を、実装コード (<span class="mono">src/engine.py</span>、<span class="mono">src/blocks/jp_macro.py</span>、<span class="mono">src/blocks/us_economy.py</span> 等) および学習済みモデル・Notebook群の内容に即して体系的に記述するものである。本エンジンは、消費者物価・失業率・賃金・長短金利・為替・企業収益・景況感指数など、日本19系列・米国9系列の計28変数それぞれを、標準化偏回帰係数を用いた最小二乗法 (OLS) による独立方程式として推定し、それらを①〜⑳の20ステップから成るブロック再帰的な計算順序に従って毎月1期ずつ解くことで、任意の政策金利パス・原油価格パスのもとでの日米経済の将来経路を月次で生成する。本稿では、システム全体のアーキテクチャ、データ取得から学習・保存に至るパイプライン、個別方程式の統計的定式化、循環参照を回避する「循環カット」という設計上の工夫、実際のシナリオによる予測シミュレーション事例、モデルの評価指標と既知の限界について、実際の数値・図表を交えて論じる。
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><span class="num">1</span><a href="#s1">序論 ―― 背景と目的</a></li>
+      <li><span class="num">2</span><a href="#s2">モデルの学術的位置づけ</a></li>
+      <li><span class="num">3</span><a href="#s3">システム全体アーキテクチャ</a></li>
+      <li><span class="num">4</span><a href="#s4">データ基盤と変数体系</a></li>
+      <li><span class="num">5</span><a href="#s5">個別方程式の推定方法論</a></li>
+      <li><span class="num">6</span><a href="#s6">数理的定式化</a></li>
+      <li><span class="num">7</span><a href="#s7">動学構造：ブロック再帰的連立方程式系</a></li>
+      <li><span class="num">8</span><a href="#s8">シナリオシミュレーション実例</a></li>
+      <li><span class="num">9</span><a href="#s9">出力とレポーティング機構</a></li>
+      <li><span class="num">10</span><a href="#s10">モデルの評価と限界</a></li>
+      <li><span class="num">11</span><a href="#s11">今後の拡張課題</a></li>
+      <li><span class="num">12</span><a href="#s12">結論</a></li>
+      <li><span class="num">A</span><a href="#sA">付録 ―― 全28方程式一覧</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <section id="s1">
+    <div class="sec-head"><span class="n">01</span><h2>序論 ―― 背景と目的</h2></div>
+
+    <h3><span class="n">1.1</span>背景と課題設定</h3>
+    <p>マクロ経済の将来予測は、財政・金融政策の立案、企業の投資判断、個人の資産運用など、社会のあらゆる意思決定の基礎情報として用いられる。日本銀行や内閣府、大手民間シンクタンクは、それぞれ独自の大規模計量モデルやDSGE（動学的確率的一般均衡）モデルを保有し、四半期・年次ベースの経済見通しを公表しているが、これらの多くは推定過程・係数・特徴量選定の根拠が非公開のブラックボックスであり、外部の実務者や個人研究者が同水準の予測基盤を自ら構築し、その挙動を検証することは容易ではない。</p>
+    <p>World EconoLink Engineは、この課題に対し、(1) 個人の分析環境でも再現可能な軽量な統計手法（標準化変数を用いた多変量OLS回帰）を採用すること、(2) 推定に用いた特徴量・ラグ構造・係数をすべてコードとNotebook上に明示すること、(3) 日本経済単独ではなく米国経済ブロックとの連関構造を組み込み、為替・金利・資源価格を通じた対外ショックの波及経路を再現すること、という3つの設計方針のもとで構築された、月次頻度のマクロ計量モデルである。</p>
+
+    <h3><span class="n">1.2</span>本稿の目的と構成</h3>
+    <p>本稿の目的は、<span class="mono">World_EconoLink_Engine_v1</span> ディレクトリに実装されたソースコード、Notebook群（<span class="mono">notebooks/*.ipynb</span>）、および学習済みモデル（<span class="mono">models/*.pkl</span>）の内容を精査し、その設計思想と数理的構造を再現可能な形で総合的に解説することにある。第2章でモデルの学術的位置づけを、第3章でシステム全体のアーキテクチャを、第4章で使用データと変数体系を、第5章で個別方程式の推定方法論を、第6章でその数理的定式化を、第7章でモデル全体を貫く動学的な連立方程式構造とその実装上の工夫を、第8章で実際のシナリオを用いたシミュレーション事例を、第9章で出力・レポーティング機構を、第10章でモデルの評価指標と限界を、第11章で今後の拡張可能性を、それぞれ論じ、第12章で結論を述べる。付録として全28方程式の説明変数一覧を掲載する。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s2">
+    <div class="sec-head"><span class="n">02</span><h2>モデルの学術的位置づけ</h2></div>
+
+    <h3><span class="n">2.1</span>連立方程式マクロ計量モデルとしての性格</h3>
+    <p>本モデルの開発ノートブック（<span class="mono">simulation.ipynb</span>）には、次のような開発者自身による位置づけの記述がある。</p>
+    <div class="code-quote">・正式には「マクロ計量モデル」「マクロ経済モデル」「政策シミュレーション」と学術的には呼ばれている
+　→経済指標の相互関係を数量的に表し、過去の傾向から最も妥当な未来を見通すもの
+・どんな方法を採用しているか　連立方程式回帰モデル
+　→重回帰モデルを連立方程式化して、yを求めていく</div>
+    <p>すなわち本エンジンは、単一の巨大な方程式で経済全体を記述するのではなく、GDP・物価・雇用・金利・為替など個々の経済変数ごとに独立した重回帰方程式を推定し、それらを相互に入力し合う形で連立させる、伝統的な<strong>構造型マクロ計量モデル（structural macroeconometric model）</strong>の系譜に位置する。これは、各国の中央銀行・政府機関が政策シミュレーションに用いる大規模計量モデルと同種のアプローチであり、単一方程式の集合体として経済全体の因果構造を近似するという点に本質的な特徴がある。</p>
+
+    <h3><span class="n">2.2</span>DSGEモデル・純粋機械学習モデルとの違い</h3>
+    <p>近年主流となったDSGEモデルは、家計・企業の効用最大化・利潤最大化という構造的な行動仮定からモデル方程式を導出する点に特徴があるが、パラメータ推定の複雑さと現実データへの当てはまりの弱さが指摘されることも多い。一方、LSTMや勾配ブースティング木に代表される純粋な機械学習的アプローチは予測精度こそ高くなり得るが、係数の経済学的解釈可能性を失いやすく、少数のマクロ月次サンプルでは過学習のリスクも大きい。本モデルは、あえて単純な多変量線形回帰（OLS）を各方程式の推定手法として採用することで、(1) 係数（標準化された限界効果）を直接解釈できる、(2) Notebook上で特徴量選定の妥当性を都度検証できる、(3) 学習・推論のコストが極めて低く、シナリオ分析を即座に反復できる、という実務的な利点を優先した設計になっている。</p>
+    <p>また、ベクトル自己回帰（VAR）モデルとの違いにも触れておきたい。VARは全ての内生変数に同一のラグ構造を機械的に適用する対称的な手法であるが、本モデルは変数ごとに異なる説明変数集合とラグ次数を、相互相関分析と経済学的な事前知識（例えば為替は日米金利差に反応する、輸出数量は為替と海外需要に反応する、といったリード・ラグの理論）に基づいて個別に設計する、非対称的な方程式体系である点で異なる。</p>
+
+    <h3><span class="n">2.3</span>「Econo-Link」の含意</h3>
+    <p>モデル名 World EconoLink Engine は、"Economy" と "Link" を組み合わせた造語であり、経済諸変数間の連関（リンク）を陽に表現するという設計思想を反映している。実装上も、日本ブロックの為替方程式は米国の長短金利・物価・実質金利差を説明変数に含み、米国ブロックの物価方程式は原油価格を、日本の輸出数量指数は米国のGDPギャップを、というように、二国間の実体経済・金融変数が明示的なリンクとして張り巡らされている。第7章で述べる20ステップの計算順序は、まさにこの連関構造を毎期どのような順序で解くかを規定するものである。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s3">
+    <div class="sec-head"><span class="n">03</span><h2>システム全体アーキテクチャ</h2></div>
+
+    <h3><span class="n">3.1</span>5層のパイプライン</h3>
+    <p>World_EconoLink_Engine_v1のコードベースは、大きく5つの層に分かれる。(1) <strong>データ取得層</strong> ―― <span class="mono">preprocessing/get_data_from_api.py</span> の <span class="mono">EconomicDataFetcher</span> クラスが、e-Stat APIとFRED APIをラップし、法人企業統計・景気動向指数・消費者物価・景気ウォッチャー等の日本統計と、米国GDP・政策金利・製造業景況感等の米国統計を取得する。(2) <strong>モデル学習層</strong> ―― <span class="mono">notebooks/*.ipynb</span> は変数ごとに1本のNotebookが対応し、データ結合・特徴量エンジニアリング・交差相関分析・OLS推定・train/test評価・pickle保存までを一気通貫で行う。(3) <strong>学習済みモデル層</strong> ―― <span class="mono">models/*.pkl</span> にはNotebookで学習された <span class="mono">{"model": OLSResults, "scaler": StandardScaler}</span> の辞書がpickle形式で格納される。(4) <strong>シミュレーションエンジン層</strong> ―― <span class="mono">src/</span> 以下は、<span class="mono">states.py</span>（状態定義）、<span class="mono">blocks/jp_macro.py</span>・<span class="mono">blocks/us_economy.py</span>（各国ブロックの特徴量組み立てと <span class="mono">predict()</span> 呼び出し）、<span class="mono">engine.py</span>（時間軸ループと計算順序の制御）から成る。(5) <strong>出力層</strong> ―― <span class="mono">src/utils/exporter.py</span> が計算結果をCSVとPDFダッシュボードとして書き出す。</p>
+
+    <figure>
+      <div class="panel">
+        <svg viewBox="0 0 920 230" role="img" aria-label="データソースからNotebook学習、モデル保存、シミュレーションエンジン、出力までの5段階パイプライン図">
+          <defs>
+            <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- boxes -->
+          <g font-size="12.5">
+            <!-- box 1 -->
+            <rect x="10" y="64" width="150" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="85" y="98" text-anchor="middle" font-weight="700">データソース</text>
+            <text x="85" y="118" text-anchor="middle" font-size="10.5" opacity="0.75">e-Stat / FRED</text>
+            <text x="85" y="133" text-anchor="middle" font-size="10.5" opacity="0.75">yfinance</text>
+
+            <!-- box 2 -->
+            <rect x="200" y="64" width="150" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="275" y="98" text-anchor="middle" font-weight="700">Notebook推定</text>
+            <text x="275" y="118" text-anchor="middle" font-size="10.5" opacity="0.75">特徴量設計・相互相関</text>
+            <text x="275" y="133" text-anchor="middle" font-size="10.5" opacity="0.75">標準化OLS推定</text>
+
+            <!-- box 3 -->
+            <rect x="390" y="64" width="150" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="465" y="98" text-anchor="middle" font-weight="700">models/*.pkl</text>
+            <text x="465" y="118" text-anchor="middle" font-size="10.5" opacity="0.75">28方程式</text>
+            <text x="465" y="133" text-anchor="middle" font-size="10.5" opacity="0.75">JP19 ・ US9</text>
+
+            <!-- box 4 -->
+            <rect x="580" y="64" width="150" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="655" y="98" text-anchor="middle" font-weight="700">エンジン</text>
+            <text x="655" y="118" text-anchor="middle" font-size="10.5" opacity="0.75">engine.py</text>
+            <text x="655" y="133" text-anchor="middle" font-size="10.5" opacity="0.75">US block → JP block</text>
+
+            <!-- box 5 -->
+            <rect x="770" y="64" width="140" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="840" y="98" text-anchor="middle" font-weight="700">出力</text>
+            <text x="840" y="118" text-anchor="middle" font-size="10.5" opacity="0.75">macro_indicators.csv</text>
+            <text x="840" y="133" text-anchor="middle" font-size="10.5" opacity="0.75">analysis_summary.pdf</text>
+          </g>
+          <!-- arrows -->
+          <g stroke="currentColor" stroke-width="1.3">
+            <line x1="160" y1="110" x2="197" y2="110" marker-end="url(#arrow1)"/>
+            <line x1="350" y1="110" x2="387" y2="110" marker-end="url(#arrow1)"/>
+            <line x1="540" y1="110" x2="577" y2="110" marker-end="url(#arrow1)"/>
+            <line x1="730" y1="110" x2="767" y2="110" marker-end="url(#arrow1)"/>
+          </g>
+          <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.8">
+            <text x="178" y="98">取得</text>
+            <text x="368" y="98">学習・保存</text>
+            <text x="558" y="98">ロード</text>
+            <text x="748" y="98">書き出し</text>
+          </g>
+          <text x="460" y="200" text-anchor="middle" font-size="11" opacity="0.6">図1 のパイプラインは1変数=1 Notebook=1 pkl の対応関係を保ち、モデルを差し替える際もエンジン側コードの変更を要しない</text>
+        </svg>
+      </div>
+      <figcaption><b>図1.</b> World EconoLink Engine の全体パイプライン。データ取得 → Notebookでの標準化OLS推定 → pickle保存 → シミュレーションエンジンでのロードと逐次計算 → CSV/PDF出力、という5段階から成る。</figcaption>
+    </figure>
+
+    <h3><span class="n">3.2</span>状態オブジェクトによる期間管理</h3>
+    <p><span class="mono">src/states.py</span> では、1期分の経済状態を <span class="mono">JapanState</span>・<span class="mono">USState</span>・<span class="mono">WorldState</span> という3つのdataclassとして定義している。<span class="mono">JapanState</span> は短期金利・長期金利・インフレ率から営業利益に至る24のフィールドを、<span class="mono">USState</span> は9のフィールドを持ち、両者を <span class="mono">WorldState</span> が原油価格 <span class="mono">oil_price</span> とともに束ねる。シミュレーションの各期 <span class="mono">t</span> において、エンジンは前期の <span class="mono">WorldState</span> オブジェクトをコピーし、各ブロックの <span class="mono">update()</span> メソッドを呼び出して新しい <span class="mono">JapanState</span>・<span class="mono">USState</span> を生成し、<span class="mono">history</span> リストに追記していく。この「状態オブジェクトのリスト」という設計により、<span class="mono">t-1</span> のみならず <span class="mono">t-12</span>（前年同期）や <span class="mono">t-3</span>（3か月前）など任意のラグを、リストのインデックス参照だけで取得できる（詳細は7.3節）。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s4">
+    <div class="sec-head"><span class="n">04</span><h2>データ基盤と変数体系</h2></div>
+
+    <h3><span class="n">4.1</span>データソース</h3>
+    <p>本モデルが用いる説明変数の出所は、大きく3系統に分類される。第一に、政府統計の総合窓口である <strong>e-Stat API</strong> から取得される、法人企業統計（設備投資・経常利益・人件費比率等）、景気動向指数（先行・一致・遅行系列）、消費者物価指数、景気ウォッチャー調査、家計調査、機械受注統計等の日本統計である。第二に、米セントルイス連銀が提供する <strong>FRED API</strong> から取得される、実質GDP（系列ID: <span class="mono">GDPC1</span>）、潜在GDP（<span class="mono">GDPPOT</span>、両者の差からGDPギャップを算出）、OECD合成製造業景況感指数（<span class="mono">BSCICP02USM460S</span>）等の米国系列である。第三に、<strong>Yahoo Finance</strong>（<span class="mono">yfinance</span>）から取得されるドル円レート（<span class="mono">JPY=X</span>）とWTI原油先物（<span class="mono">CL=F</span>）であり、これらは日米両ブロックに共通する市場系列として用いられる。加えて、日本銀行の無担保コールレート、日銀短観（業況判断DI）、10年国債利回り、毎月勤労統計の実質賃金指数など、e-Stat以外の政府公表データもNotebook内でCSV・Excel形式として個別に読み込まれ、日付キーで結合されている。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表1 ― データソース一覧</caption>
+        <thead><tr><th>系統</th><th>取得元</th><th>主な系列</th></tr></thead>
+        <tbody>
+          <tr><td>日本・政府統計</td><td class="mono">e-Stat API</td><td class="wrap">法人企業統計 / 景気動向指数(先行・一致・遅行) / 消費者物価 / 景気ウォッチャー / 家計調査 / 機械受注</td></tr>
+          <tr><td>米国・連銀統計</td><td class="mono">FRED API</td><td class="wrap">実質GDP (GDPC1) / 潜在GDP (GDPPOT) / OECD製造業景況感 (BSCICP02USM460S)</td></tr>
+          <tr><td>市場データ</td><td class="mono">Yahoo Finance</td><td class="wrap">ドル円 (JPY=X) / WTI原油先物 (CL=F)</td></tr>
+          <tr><td>日本・その他公的統計</td><td class="wrap">日銀 / 厚労省 / 内閣府</td><td class="wrap">無担保コールレート / 日銀短観DI / 10年国債利回り / 毎月勤労統計(実質賃金)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="n">4.2</span>変数体系</h3>
+    <p>表2・表3に、シミュレーションエンジンが状態として保持する日本・米国それぞれの変数一覧を示す。日本側は金融（政策金利・長期金利・タームスプレッド・リスクプレミアム）、労働市場（失業率・求人数・就業者数・賃金）、為替（USD/JPY）、景況感（短観DI・景気ウォッチャーDI・消費者態度指数）、実物経済（輸出数量指数・生産財在庫率・企業物価指数・住宅着工）、需要・生産（消費・投資・GDP・GDPギャップ）、企業収益（営業利益）の7分野・24変数から構成される。米国側は9変数とやや簡素だが、これは米国ブロックが日本経済への説明変数を供給する「上流」ブロックとして設計されており、日本側ほど詳細な内訳を必要としないためである。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表2 ― JapanState（日本マクロ変数, 24フィールド）</caption>
+        <thead><tr><th>分野</th><th>フィールド</th><th class="wrap">内容</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">金融・金利</td><td class="mono">short_rate / long_rate</td><td class="wrap">政策金利(%) / 長期金利(%)</td></tr>
+          <tr><td class="mono">term_spread</td><td class="wrap">長短金利差 (long − short)</td></tr>
+          <tr><td class="mono">risk_premium / inflation_premium</td><td class="wrap">タームスプレッドの分解成分</td></tr>
+          <tr><td rowspan="4">労働市場</td><td class="mono">unemployment</td><td class="wrap">完全失業率(%)</td></tr>
+          <tr><td class="mono">job_openings</td><td class="wrap">有効求人数(万件)</td></tr>
+          <tr><td class="mono">employment</td><td class="wrap">就業者数 前年比(%)</td></tr>
+          <tr><td class="mono">wage_growth</td><td class="wrap">賃金上昇率(%)</td></tr>
+          <tr><td>為替</td><td class="mono">usd_jpy</td><td class="wrap">USD/JPY</td></tr>
+          <tr><td rowspan="3">景況感</td><td class="mono">tankan_all</td><td class="wrap">日銀短観 全産業業況判断DI</td></tr>
+          <tr><td class="mono">economy_watcher</td><td class="wrap">景気ウォッチャー調査DI</td></tr>
+          <tr><td class="mono">consumer_sentiment</td><td class="wrap">消費者マインド指数</td></tr>
+          <tr><td rowspan="4">実物経済</td><td class="mono">export_volume</td><td class="wrap">輸出数量指数</td></tr>
+          <tr><td class="mono">production_inventory</td><td class="wrap">鉱工業用生産財在庫率指数</td></tr>
+          <tr><td class="mono">corporate_goods_price</td><td class="wrap">企業物価指数(CGPI)</td></tr>
+          <tr><td class="mono">housing_starts</td><td class="wrap">新設住宅着工床面積 前年比(%)</td></tr>
+          <tr><td rowspan="4">需要・生産</td><td class="mono">consumption</td><td class="wrap">実質消費支出(兆円)</td></tr>
+          <tr><td class="mono">investment</td><td class="wrap">実質設備投資 前年比(%)</td></tr>
+          <tr><td class="mono">gdp</td><td class="wrap">実質GDP 前年比(%)</td></tr>
+          <tr><td class="mono">gdp_gap</td><td class="wrap">GDPギャップ(%)</td></tr>
+          <tr><td>企業収益</td><td class="mono">operating_profit</td><td class="wrap">営業利益(億円) ―― 景気動向指数 一致系列C8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表3 ― USState（米国マクロ変数, 9フィールド）</caption>
+        <thead><tr><th>フィールド</th><th class="wrap">内容</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">short_rate</td><td class="wrap">フェデラルファンドレート(%)</td></tr>
+          <tr><td class="mono">long_rate</td><td class="wrap">10年債利回り(%)</td></tr>
+          <tr><td class="mono">inflation</td><td class="wrap">CPI 前年比(%)</td></tr>
+          <tr><td class="mono">gdp / gdp_gap</td><td class="wrap">実質GDP 前年比(%) / GDPギャップ(%)</td></tr>
+          <tr><td class="mono">unemployment</td><td class="wrap">失業率(%)</td></tr>
+          <tr><td class="mono">manufacturing_confidence</td><td class="wrap">製造業景況感 (OECD BCI)</td></tr>
+          <tr><td class="mono">wage_growth</td><td class="wrap">実質賃金上昇率(%)</td></tr>
+          <tr><td class="mono">consumption</td><td class="wrap">個人消費(十億ドル)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s5">
+    <div class="sec-head"><span class="n">05</span><h2>個別方程式の推定方法論</h2></div>
+
+    <h3><span class="n">5.1</span>Notebookにおける推定パイプライン</h3>
+    <p>各変数のNotebook（例: <span class="mono">notebooks/GDPギャップ_予測モデル_v1.ipynb</span>）は共通して次の手順を踏む。まず複数の一次データを日付キーでマージし、必要に応じて四半期データの月次への前方補間（<span class="mono">ffill</span>）や、前年比・前年差への変換を行う。次に、被説明変数と候補説明変数の間の散布図・OLS単回帰トレンドラインを目視確認したうえで、<strong>相互相関分析（cross-correlation analysis）</strong>により、候補変数がどの程度のラグ（月数）で被説明変数と最も強く相関するかを検証する。GDPギャップのNotebookでは、95%信頼区間の目安として <span class="mono">1.96 / √N</span> の有意水準ラインを引き、これを上回る相関の大きさを示すラグを、有意なリード・ラグ関係の候補として採用している。</p>
+
+    <h3><span class="n">5.2</span>標準化と最小二乗法</h3>
+    <p>特徴量が確定した後、学習期間のデータに対して <span class="mono">sklearn.preprocessing.StandardScaler</span> をfitし、平均0・分散1に標準化したうえで、<span class="mono">statsmodels</span> の <span class="mono">sm.OLS()</span> により係数を推定する。標準化を行う理由は、(1) 単位・スケールの異なる変数（例えば失業率のパーセンテージと営業利益の億円単位の実数）を同一の回帰式に投入した際に、係数の大小関係から寄与度を直接比較できるようにするため、(2) 多重共線性の影響を緩和するため、の2点である。推論側の実装（<span class="mono">src/utils/proc_for_predict.py</span> の <span class="mono">apply_scaler_with_const()</span>）では、推論時にも学習時と同一のスケーラー（学習データの平均・標準偏差）を用いて変換し、statsmodelsの定数項仕様に合わせて先頭に1.0を付加したベクトルを <span class="mono">model.predict()</span> に渡す。</p>
+
+    <h3><span class="n">5.3</span>訓練・検証データの分割</h3>
+    <p>GDPギャップモデルの例では、2007年1月から2025年1月までを学習期間（train）、2025年1月以降の直近13か月を検証期間（test）として分割している。検証期間を直近に据えることで、モデルが直近の景気局面（利上げ局面・円安局面等）に対してどの程度外挿的な予測精度を保てるかを確認できる構成になっている。</p>
+
+    <h3><span class="n">5.4</span>モデルの保存とバージョニング</h3>
+    <p>学習済みのOLS結果オブジェクトとStandardScalerは、<span class="mono">{"model": model, "scaler": scaler}</span> という辞書としてpickle化され、<span class="mono">models/</span> 以下に変数名を冠したファイル名（例: <span class="mono">jp_gdp_gap_v1.pkl</span>）で保存される。バージョン番号（v1, v2）は、特徴量セットや推定期間を改訂した際に付与される。実際、日本の失業率・賃金・USD/JPY・営業利益・景気ウォッチャー・長期金利の各モデルはv1からv2へと改訂されており、<span class="mono">jp_macro.py</span> の <span class="mono">_MODEL_FILES</span> 辞書は常に最新版のファイル名を参照するよう更新されている。</p>
+
+    <h3><span class="n">5.5</span>個別方程式アプローチの含意</h3>
+    <p>28本の方程式はいずれも他の方程式と切り離して単独にOLS推定されており、係数間の共分散構造や誤差項間の相関は明示的にモデル化されていない。これは、統計的な最適性という観点では3段階最小二乗法（3SLS）等の同時方程式推定に劣るが、(1) 各方程式を独立に改訂・再学習できる、(2) 1本の方程式の推定失敗が他の方程式に波及しない、(3) 開発サイクルが速い、という運用上のメリットをもたらす。第7章で述べる「循環カット」は、この個別推定という制約のもとで、経済理論的に自然な同時決定関係をラグ構造によって近似するための設計上の工夫である。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s6">
+    <div class="sec-head"><span class="n">06</span><h2>数理的定式化</h2></div>
+
+    <h3><span class="n">6.1</span>一般形</h3>
+    <p>第 <span class="mono">i</span> 変数の予測モデルは、<span class="mono">k</span> 個の説明変数 x₁, …, x<sub>k</sub> を学習データの平均 μ、標準偏差 σ で標準化した z<sub>j</sub> = (x<sub>j</sub> − μ<sub>j</sub>) / σ<sub>j</sub> を用いて、次の線形結合として与えられる。</p>
+    <div class="eq"><span class="formula">ŷ&nbsp; =&nbsp; β₀&nbsp; +&nbsp; Σ<sub>j=1..k</sub>&nbsp; β<sub>j</sub>&nbsp; z<sub>j</sub></span><span class="tag-n">(1)</span></div>
+    <p class="eqnote">β₀は定数項、β<sub>j</sub>は標準化偏回帰係数。いずれも学習データにおける残差平方和 Σ(y<sub>t</sub> − ŷ<sub>t</sub>)² を最小化するOLS推定量として得られる。</p>
+
+    <h3><span class="n">6.2</span>前年差モデルとレベルへの復元</h3>
+    <p>政策金利・長期金利・失業率・製造業景況感など、水準に強いトレンドや粘着性を持つ一部の変数については、式(1)の被説明変数として原系列の水準ではなく、前年同月差 Δ₁₂y<sub>t</sub> = y<sub>t</sub> − y<sub>t−12</sub> を採用している（<span class="mono">level_from_diff</span> 方式）。推論時には式(1)で得られた前年差の予測値に、12か月前の実績水準を加算することで水準値を復元する。</p>
+    <div class="eq"><span class="formula">ŷ<sub>t</sub>&nbsp; =&nbsp; y<sub>t−12</sub>&nbsp; +&nbsp; Δ̂₁₂y<sub>t</sub></span><span class="tag-n">(2)</span></div>
+    <p class="eqnote">この方式は日本の10年債利回り（<span class="mono">jp_long_rate_v2.pkl</span>）、米国の失業率（<span class="mono">us_unemployment_v1.pkl</span>）、米国の製造業景況感（<span class="mono">us_manufacturing_confidence_v1.pkl</span>）で採用されている。水準そのものを回帰するより定常性の高い変化量を目的変数とすることで、見せかけの回帰(spurious regression)のリスクを抑える工夫である。</p>
+
+    <h3><span class="n">6.3</span>実例：日本のGDPギャップ方程式</h3>
+    <p>実際に学習されたモデルの一例として、日本のGDPギャップ方程式（<span class="mono">jp_gdp_gap_v1.pkl</span>）の推定結果を示す。この方程式は、景気の現状判断DI（景気ウォッチャー調査水準）の1か月前値、輸出数量指数の1か月前値、米国GDPギャップの1か月前値の3変数を説明変数とし、2007年1月〜2025年1月の217サンプルによってOLS推定されたものである。</p>
+    <div class="eq"><span class="formula">GDPギャップ<sub>t</sub> = −0.464 + 0.633·z(現状判断DI<sub>t−1</sub>) + 0.916·z(輸出数量指数<sub>t−1</sub>) + 0.790·z(GDPギャップ<sub>t−1</sub>)</span><span class="tag-n">(3)</span></div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表4 ― jp_gdp_gap_v1.pkl の推定結果（標準化係数, N=217, 2007-01〜2025-01）</caption>
+        <thead><tr><th>説明変数</th><th class="num">係数 β</th><th class="num">標準誤差</th><th class="num">t値</th><th class="num">p値</th></tr></thead>
+        <tbody>
+          <tr><td>定数項</td><td class="num">−0.464</td><td class="num">0.074</td><td class="num">−6.24</td><td class="num">&lt;0.001</td></tr>
+          <tr><td class="wrap">景気の現状判断DI (t−1)</td><td class="num">0.633</td><td class="num">0.088</td><td class="num">7.23</td><td class="num">&lt;0.001</td></tr>
+          <tr><td class="wrap">輸出数量指数 (t−1)</td><td class="num">0.916</td><td class="num">0.078</td><td class="num">11.73</td><td class="num">&lt;0.001</td></tr>
+          <tr><td class="wrap">GDPギャップ (t−1)</td><td class="num">0.790</td><td class="num">0.091</td><td class="num">8.66</td><td class="num">&lt;0.001</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>決定係数は R² = 0.715（自由度調整済み 0.711）、F統計量は178.3（p &lt; 0.001）であり、3変数のいずれも1%水準で統計的に有意である。特に輸出数量指数の係数が0.916と最も大きく、外需の変動が国内需給ギャップへ強く波及する構造が確認される。一方でDurbin-Watson統計量は0.848であり、この点は第10章で限界として論じる。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s7">
+    <div class="sec-head"><span class="n">07</span><h2>動学構造：ブロック再帰的連立方程式系</h2></div>
+
+    <h3><span class="n">7.1</span>20ステップの計算順序</h3>
+    <p>本エンジンの中核をなすのは、20個の計算ステップ（①〜⑳）から構成される、<strong>ブロック再帰的（block-recursive）な解法</strong>である。①は外生シナリオ入力である原油価格、②〜⑦は米国ブロック（CPI・失業率・実質賃金 → FF金利 → 10年債利回り → 製造業景況感・個人消費 → 実質GDP → GDPギャップ）、⑧〜⑳は日本ブロック（インフレ率・失業率・求人数 → 賃金 → 就業者数 → 長期金利 → USD/JPY → 短観DI等 → 消費者態度指数等 → 消費 → 設備投資 → GDP → GDPギャップ → 営業利益）である。各期 <span class="mono">t</span> において、エンジンは必ず米国ブロックを先に確定させたうえで日本ブロックを計算する。これは、日本のUSD/JPY方程式が当期の米国長短金利・物価を説明変数として用いる一方、逆方向（日本 → 米国）の当期内フィードバックが存在しないという、モデルの因果構造上の非対称性を反映した設計である。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表5 ― 全20ステップの計算順序（engine.py / jp_macro.py / us_economy.py docstring準拠）</caption>
+        <thead><tr><th>step</th><th>ブロック</th><th class="wrap">計算内容</th><th class="wrap">モデルファイル</th></tr></thead>
+        <tbody>
+          <tr><td>①</td><td>外生</td><td class="wrap">原油価格 (WTI, シナリオ入力)</td><td class="mono">— (exog)</td></tr>
+          <tr><td>②</td><td><span class="tag us">US</span></td><td class="wrap">米CPI・米失業率・米実質賃金 (並列)</td><td class="mono wrap">us_inflation_v1 / us_unemployment_v1 / us_wage_v1</td></tr>
+          <tr><td>③</td><td><span class="tag us">US</span></td><td class="wrap">米FF金利 (テイラールール型・循環カット)</td><td class="mono">us_short_rate_v1</td></tr>
+          <tr><td>④</td><td><span class="tag us">US</span></td><td class="wrap">米10年債利回り</td><td class="mono">us_long_rate_v1</td></tr>
+          <tr><td>⑤</td><td><span class="tag us">US</span></td><td class="wrap">米製造業景況感・米個人消費 (並列)</td><td class="mono wrap">us_manufacturing_confidence_v1 / us_consumption_v1</td></tr>
+          <tr><td>⑥</td><td><span class="tag us">US</span></td><td class="wrap">米実質GDP前年比</td><td class="mono">us_real_gdp_yoy_v1</td></tr>
+          <tr><td>⑦</td><td><span class="tag us">US</span></td><td class="wrap">米GDPギャップ</td><td class="mono">us_gdp_gap_v1</td></tr>
+          <tr><td>⑧</td><td><span class="tag jp">JP</span></td><td class="wrap">インフレ率・完全失業率・有効求人数 (並列/一部逐次)</td><td class="mono wrap">jp_inflation_v1 / jp_unemployment_v2 / jp_job_openings_v1</td></tr>
+          <tr><td>⑨</td><td><span class="tag jp">JP</span></td><td class="wrap">実質賃金上昇率</td><td class="mono">jp_wage_v2</td></tr>
+          <tr><td>⑩</td><td><span class="tag jp">JP</span></td><td class="wrap">就業者数前年比</td><td class="mono">jp_employment_v1</td></tr>
+          <tr><td>⑪</td><td><span class="tag jp">JP</span></td><td class="wrap">長期金利 (10年債, 循環カット)</td><td class="mono">jp_long_rate_v2</td></tr>
+          <tr><td>⑫</td><td><span class="tag jp">JP</span></td><td class="wrap">USD/JPY</td><td class="mono">jp_usd_jpy_v2</td></tr>
+          <tr><td>⑬</td><td><span class="tag jp">JP</span></td><td class="wrap">短観DI・輸出数量・企業物価・景気ウォッチャー (並列)</td><td class="mono wrap">jp_tankan_all_v1 / jp_export_volume_v1 / jp_corporate_goods_price_v1 / jp_economy_watcher_v2</td></tr>
+          <tr><td>⑭</td><td><span class="tag jp">JP</span></td><td class="wrap">消費者態度・在庫率・住宅着工 (並列)</td><td class="mono wrap">jp_consumer_sent_v1 / jp_production_inventory_v1 / jp_housing_starts_v1</td></tr>
+          <tr><td>⑮</td><td><span class="tag jp">JP</span></td><td class="wrap">実質消費支出</td><td class="mono">jp_consumption_v1</td></tr>
+          <tr><td>⑯</td><td><span class="tag jp">JP</span></td><td class="wrap">実質設備投資前年比</td><td class="mono">jp_investment_v1</td></tr>
+          <tr><td>⑰</td><td><span class="tag jp">JP</span></td><td class="wrap">実質GDP前年比</td><td class="mono">jp_gdp_v1</td></tr>
+          <tr><td>⑱</td><td><span class="tag jp">JP</span></td><td class="wrap">GDPギャップ</td><td class="mono">jp_gdp_gap_v1</td></tr>
+          <tr><td>⑲</td><td><span class="tag jp">JP</span></td><td class="wrap">gdp_per_worker 状態更新 (モデルなし)</td><td class="mono">—</td></tr>
+          <tr><td>⑳</td><td><span class="tag jp">JP</span></td><td class="wrap">営業利益 (景気動向指数 一致系列C8)</td><td class="mono">jp_operating_profit_v2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="n">7.2</span>循環参照の遮断（循環カット）</h3>
+    <p>連立方程式モデルにおいて避けられない技術的課題は、変数Aの当期値が変数Bの当期値に依存し、かつ変数Bの当期値が変数Aの当期値に依存するという<strong>循環参照（simultaneity）</strong>である。真の同時方程式であればこれは2段階・3段階最小二乗法（2SLS/3SLS）のような同時方程式推定法で扱うべき問題だが、本エンジンは各方程式を独立にOLS推定した上でブロック再帰的に解くという設計上、当期内でのこの種の循環を許容できない。そこでソースコード中には「<span class="mono">★循環カット</span>」という注記とともに、本来同時決定的な関係にある変数について、意図的に<strong>前期（t−1）の値</strong>を説明変数として採用する処理が随所に組み込まれている。</p>
+    <p>例えば米国のFF金利方程式（テイラールール型）は、本来は当期のGDPギャップに反応する解釈が自然だが、当期のGDPギャップはGDP方程式（⑥・⑦）の後段でしか確定しないため、代わりに前期のGDPギャップ <span class="mono">prev.gdp_gap</span> を説明変数として用いている。同様に、日本の長期金利方程式では <span class="mono">gdp_per_worker</span> の当期依存を断つために保存済みの過去値を、営業利益方程式・設備投資方程式・短観DI方程式では前期の営業利益 <span class="mono">prev.operating_profit</span> や前期の景気の現状判断DI <span class="mono">prev.economy_watcher</span> を説明変数とすることで、当期内の相互依存を解消している。</p>
+
+    <figure>
+      <div class="panel">
+        <svg viewBox="0 0 760 340" role="img" aria-label="営業利益・GDPギャップ・景気ウォッチャーDIが前期の値を介して当期の就業者数・GDPギャップ・営業利益に波及し、翌期にも同じ構造が繰り返される循環カットの仕組み">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- column headers -->
+          <text x="150" y="28" text-anchor="middle" font-size="13" font-weight="700" opacity="0.85">前期　t−1</text>
+          <text x="610" y="28" text-anchor="middle" font-size="13" font-weight="700" opacity="0.85">当期　t</text>
+          <rect x="30" y="42" width="240" height="230" rx="6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+          <rect x="490" y="42" width="240" height="230" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
+
+          <!-- left nodes -->
+          <g font-size="11.5">
+            <rect x="50" y="60" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <text x="150" y="84" text-anchor="middle">営業利益 t−1</text>
+
+            <rect x="50" y="128" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <text x="150" y="152" text-anchor="middle">GDPギャップ(JP) t−1</text>
+
+            <rect x="50" y="196" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <text x="150" y="220" text-anchor="middle">景気ウォッチャーDI t−1</text>
+          </g>
+
+          <!-- right nodes -->
+          <g font-size="11.5">
+            <rect x="510" y="60" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="610" y="84" text-anchor="middle">就業者数 t</text>
+
+            <rect x="510" y="128" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="610" y="152" text-anchor="middle">GDPギャップ(JP) t</text>
+
+            <rect x="510" y="196" width="200" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="610" y="220" text-anchor="middle">営業利益 t</text>
+          </g>
+
+          <!-- arrows: cross links -->
+          <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.85">
+            <path d="M250,80 C 380,80 380,80 508,80" marker-end="url(#arrow2)"/>
+            <path d="M250,80 C 380,120 380,180 508,216" marker-end="url(#arrow2)"/>
+            <path d="M250,148 C 380,160 380,190 508,216" marker-end="url(#arrow2)"/>
+            <path d="M250,216 C 380,190 380,170 508,148" marker-end="url(#arrow2)"/>
+            <path d="M250,216 C 380,216 380,216 508,216" marker-end="url(#arrow2)"/>
+          </g>
+
+          <!-- self AR loop for operating profit -->
+          <path d="M510,216 C 420,270 300,270 250,236" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="2 3" marker-end="url(#arrow2)" opacity="0.6"/>
+          <text x="380" y="286" text-anchor="middle" font-size="10.5" opacity="0.65">AR項: 営業利益t−1 → 営業利益t</text>
+
+          <!-- recursion back to t+1 -->
+          <path d="M660,238 C 700,300 480,320 150,320 C 90,320 60,300 60,272" stroke="currentColor" stroke-width="1.1" fill="none" stroke-dasharray="4 3" marker-end="url(#arrow2)" opacity="0.75"/>
+          <text x="380" y="333" text-anchor="middle" font-size="11" opacity="0.75">当期 t の確定値は、次期 t+1 の計算では「前期」として同じ役割で再利用される</text>
+        </svg>
+      </div>
+      <figcaption><b>図2.</b> 循環カットの仕組み。営業利益・GDPギャップ(日本)・景気ウォッチャーDIは、当期内では確定順序が異なるため相互参照できないが、前期(t−1)の確定値を介して当期の就業者数・GDPギャップ・営業利益方程式（<span class="mono">jp_employment_v1</span>・<span class="mono">jp_gdp_gap_v1</span>・<span class="mono">jp_operating_profit_v2</span>）に波及する。当期の確定値は次期の計算で再び「前期値」として使われ、この連鎖が毎期繰り返される。</figcaption>
+    </figure>
+
+    <h3><span class="n">7.3</span>ヒストリーバッファとラグインデックス</h3>
+    <p><span class="mono">engine.py</span> の <span class="mono">history</span> リストは、シミュレーション開始前の実績12期分（<span class="mono">period=-12〜-1</span>）を先頭にプリペンドしたうえで、以降の予測期を順次追加していく構造になっている。この結果、<span class="mono">history[t]</span> が「シミュレーション期tの12か月前」に対応するというインデックス規則が成立し、<span class="mono">history[t-1]</span> は13か月前、<span class="mono">history[t+6]</span> は6か月前、<span class="mono">history[t+9]</span> は3か月前、というように、各方程式が要求する多様なラグ構造を、リストの単純なオフセット参照だけで実現している。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表6 ― history インデックスと period の対応関係</caption>
+        <thead><tr><th class="mono">インデックス</th><th class="wrap">対応する期</th><th class="wrap">使用例</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">history[t]</td><td>period t−12（前年同期）</td><td class="wrap">米失業率の前年差復元 / 米製造業景況感の前年比</td></tr>
+          <tr><td class="mono">history[t-1]</td><td>period t−13</td><td class="wrap">長期金利モデルの求人数前年比の基準点</td></tr>
+          <tr><td class="mono">history[t+6]</td><td>period t−6</td><td class="wrap">米FF金利のCPIラグ / 日本CPIの短観DIラグ</td></tr>
+          <tr><td class="mono">history[t+9]</td><td>period t−3</td><td class="wrap">米賃金・個人消費の景況感ラグ / 日本輸出数量の生産財在庫率ラグ</td></tr>
+          <tr><td class="mono">history[t+10]</td><td>period t−2</td><td class="wrap">日本輸出数量の米GDPギャップラグ</td></tr>
+          <tr><td class="mono">history[t+11]</td><td>period t−1（= prev と同値）</td><td class="wrap">各種前期参照の一般形</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="n">7.4</span>暗黙の多変量自己回帰サブシステム</h3>
+    <p>図2で示した営業利益・GDPギャップ・景気ウォッチャーDI・就業者数の4変数は、個別にはOLSで推定されているにもかかわらず、ラグを介して相互に参照し合う結果、実質的には一種のベクトル自己回帰（VAR）的な部分系を形成している。すなわち、ある期の外生ショック（例えば原油高や利上げ）が営業利益を経由して短観DIや設備投資に波及し、それが数期後に再びGDPギャップや営業利益へと環流する、というインパルス応答的な挙動が、20ステップの逐次計算を毎期繰り返すことによって自然に生成される。この「暗黙のVARサブシステム」は、モデル設計者が意図的に埋め込んだものというより、各方程式が景気動向指数の一致・先行系列という共通の統計的枠組みから説明変数を選んだ結果として、事後的に立ち現れる構造であるといえる。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s8">
+    <div class="sec-head"><span class="n">08</span><h2>シナリオシミュレーション実例</h2></div>
+
+    <h3><span class="n">8.1</span>シナリオ設定</h3>
+    <p>実際のシミュレーション事例として、<span class="mono">simulation.ipynb</span> に定義されたシナリオ <span class="mono">SCENARIO</span> を示す。基準日 <span class="mono">base_date</span> を2026年2月1日とし、日本の政策金利パスを0.50%から段階的に1.25%まで引き上げ、WTI原油価格を70ドルから95ドルへと緩やかに上昇させる、10か月先（2026年12月）までの利上げ・資源高シナリオである。長期金利・インフレ率はNone指定によりモデル推計に委ねており、<span class="mono">cpi_mode</span> は <span class="mono">'model'</span>（常にモデル推計を採用）に設定されている。</p>
+
+    <div class="scen">
+      <div class="cell"><div class="k">base_date</div><div class="v">2026-02-01</div></div>
+      <div class="cell"><div class="k">periods</div><div class="v">10 <small>か月先まで</small></div></div>
+      <div class="cell"><div class="k">cpi_mode</div><div class="v mono">'model'</div></div>
+      <div class="cell"><div class="k">jp_short_rate</div><div class="v">0.50 → 1.25<small>%</small></div></div>
+      <div class="cell"><div class="k">jp_long_rate</div><div class="v mono">None ×10</div></div>
+      <div class="cell"><div class="k">oil_price</div><div class="v">70 → 95<small>$/bbl</small></div></div>
+    </div>
+
+    <h3><span class="n">8.2</span>出力結果</h3>
+    <p>図3に、このシナリオをエンジンで実行した際に生成された <span class="mono">macro_indicators.csv</span> （<span class="mono">outputs/2026-02_output.csv</span>）から、主要4系列（日本実質GDP前年比、日米政策金利、ドル円レート、日本GDPギャップ）の推移を示す。実線は基準日以前12か月間の実績値、破線は基準日以降のモデル予測値であり、垂直の破線（<span class="mono">period=0</span>）が現在時点を表す。グラフにマウスを合わせると各月の数値を確認できる。</p>
+
+    <figure>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title">JP 実質GDP成長率</div>
+          <div class="chart-unit">前年比 (%)　― jp_gdp</div>
+          <svg id="c1" viewBox="0 0 380 200"></svg>
+          <div class="tooltip" id="tt1"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">日米 政策金利</div>
+          <div class="chart-unit">% ― jp_short_rate / us_short_rate</div>
+          <svg id="c2" viewBox="0 0 380 200"></svg>
+          <div class="tooltip" id="tt2"></div>
+          <div class="legend"><span><i style="background:var(--jp)"></i>日本 政策金利</span><span><i style="background:var(--us)"></i>米国 FF金利</span></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">USD / JPY</div>
+          <div class="chart-unit">円 ― jp_usd_jpy</div>
+          <svg id="c3" viewBox="0 0 380 200"></svg>
+          <div class="tooltip" id="tt3"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">JP GDPギャップ</div>
+          <div class="chart-unit">% ― jp_gdp_gap</div>
+          <svg id="c4" viewBox="0 0 380 200"></svg>
+          <div class="tooltip" id="tt4"></div>
+        </div>
+      </div>
+      <figcaption><b>図3.</b> シナリオ「2026-02_output」の実行結果（<span class="mono">outputs/macro_indicators.csv</span> の実データ, period −12〜+10, 2025年2月〜2026年12月）。実線=実績、破線=モデル予測、縦破線=基準日(2026年2月)。政策金利の引き上げと原油高が実質金利上昇・輸入コスト増を通じて内需を圧迫し、GDP成長率が予測期間を通じてマイナス方向に転じる経路が生成されている。本シナリオは外生パスの一例であり、モデルが唯一の「公式見通し」を出力するものではない。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s9">
+    <div class="sec-head"><span class="n">09</span><h2>出力とレポーティング機構</h2></div>
+    <p>シミュレーション終了後、<span class="mono">src/utils/exporter.py</span> の <span class="mono">Exporter</span> クラスが2種類の出力を生成する。第一に <span class="mono">macro_indicators.csv</span> ―― period・日付・日米34系列を含む月次時系列CSVである。第二に <span class="mono">analysis_summary.pdf</span> ―― matplotlibによる33パネルのマルチページダッシュボードであり、日本のGDP・物価・金利・為替・労働市場・景況感・実物経済・企業収益、および米国の主要系列を1ページあたり8パネルで並べる。実績期間を灰色実線、予測期間を色付き破線で描画し、現在時点を縦破線で明示するという配色規則は、本稿の図3が踏襲したものと同一である。GDPギャップのように正負の符号が意味を持つ系列については、折れ線ではなく0を基準とした棒グラフで表現され、正値と負値で色分けされる。出力ファイル名は <span class="mono">run_name</span> パラメータ（例: <span class="mono">'2026-02_output'</span>）によって指定され、未指定時は既定のファイル名（<span class="mono">macro_indicators.csv</span> / <span class="mono">analysis_summary.pdf</span>）が使われる。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s10">
+    <div class="sec-head"><span class="n">10</span><h2>モデルの評価と限界</h2></div>
+
+    <h3><span class="n">10.1</span>統計的評価指標</h3>
+    <p>各方程式の当てはまりは、決定係数R²・自由度調整済みR²・F検定・各係数のt検定・p値によって評価される。GDPギャップ方程式の例では説明力は良好（R²=0.715）だが、Durbin-Watson統計量は0.848と、系列相関なしを意味する2から大きく乖離しており、残差に強い正の系列相関が存在することを示唆する。</p>
+    <div class="callout warn">
+      <span class="mark">留意点</span>
+      <span>目的変数自身のラグ項（AR項）を説明変数に含む動学的回帰では、Durbin-Watson統計量が過小評価されやすく、標準誤差が実際より小さく、見かけ上のt値が過大に出ている可能性がある。表4のt値・p値は「nonrobust」（頑健でない共分散行列を仮定した）標準誤差に基づくものであり、この点を割り引いて解釈する必要がある。</span>
+    </div>
+
+    <h3><span class="n">10.2</span>構造的な限界</h3>
+    <p>第一に、本モデルは28本の個別方程式をそれぞれ単独にOLS推定しており、真の同時方程式体系として3SLSやGMMで一括推定しているわけではない。7.2節で述べた「循環カット」はこの限界に対する実務的な回避策であり、理論的に同時性バイアスを完全に排除するものではない。</p>
+    <p>第二に、多くの方程式が2007年以降・月次200〜300サンプル程度というデータ量で推定されており、世界金融危機・コロナ禍・大規模為替介入のような構造変化（structural break）を経た期間を含むため、単一の線形係数で全期間を説明することの妥当性には限界がある。</p>
+    <p>第三に、コード中のコメントにも次のように明記されている通り、当初採用していたUSD/JPYモデル（<span class="mono">jp_usd_jpy_v1.pkl</span>）は、より新しい <span class="mono">jp_usd_jpy_v2.pkl</span> に置き換えられている。</p>
+    <div class="code-quote"># todo : このモデルには大きな問題あり。精度高いが昨今ドル円は投機的な動きを
+# しているので実態との誤差が大きすぎる。
+# "fx": "jp_usd_jpy_v1.pkl",
+"fx": "jp_usd_jpy_v2.pkl",</div>
+    <p>為替のように市場心理・投機的フローの影響を強く受ける変数については、ファンダメンタルズ変数のみに基づく回帰モデルの説明力に本質的な限界があることが、開発者自身によって認識されている。</p>
+    <p>第四に、政策金利・長期金利・インフレ率・原油価格という4つの外生変数は、シナリオとして分析者が手動で指定する設計であり、モデル自身がこれらの変数を確率的に生成するわけではないため、予測結果の不確実性（信頼区間）は現状では定量化されていない。図3のような単一の決定論的経路が出力される一方、その周囲にどの程度のばらつきがあり得るかは、現行のv1では示されない。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s11">
+    <div class="sec-head"><span class="n">11</span><h2>今後の拡張課題</h2></div>
+    <p>第10章で述べた限界を踏まえ、今後の拡張として次のような方向性が考えられる。(1) 各方程式係数の推定誤差をモンテカルロ的にリサンプリングし、予測経路に信頼区間を付与すること。(2) Durbin-Watson統計量が示す系列相関の問題に対処するため、一般化最小二乗法（GLS）やNewey-West標準誤差付き推定の導入。(3) 3SLSやベクトル自己回帰（VAR）・ベイズVAR（BVAR）モデルとの予測精度比較によるモデル選択の相対評価。(4) 政策金利・原油価格といった外生変数についても、簡易的なランダムウォークやテイラールールに基づく確率的シナリオ生成機能の追加。(5) 日米以外の国・地域ブロック（中国・ユーロ圏等）の追加による多国間連関構造への拡張。これらはいずれも、本モデルが採用する「標準化OLS + ブロック再帰的解法」という基本設計を維持したまま、段階的に組み込むことが可能な拡張として位置づけられる。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s12">
+    <div class="sec-head"><span class="n">12</span><h2>結論</h2></div>
+    <p>本稿では、World EconoLink Engine v1のソースコード・学習済みモデル・Notebookの内容に基づき、28本の標準化OLS回帰方程式をブロック再帰的な計算順序で連立させる、月次頻度の日米マクロ計量モデルの設計と実装を体系的に記述した。本モデルの特徴は、複雑な非線形機械学習モデルではなく、あえて単純な多変量線形回帰を採用することで係数の経済学的解釈可能性と計算コストの低さを両立させた点、および「循環カット」という明示的な設計判断により、見かけ上の連立方程式構造を決定的な逐次計算アルゴリズムへと変換した点にある。今後、信頼区間の付与や同時方程式推定法の導入により、モデルの統計的頑健性をさらに高めていくことが課題である。</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="sA">
+    <div class="sec-head"><span class="n">A</span><h2>付録 ―― 全28方程式一覧</h2></div>
+    <p>engine.pyが呼び出す全28本の方程式について、目的変数と主要な説明変数（ラグを含む）を一覧化する。標準化OLS + 定数項という推定形式（式1）はすべての方程式に共通する。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表7 ― 米国ブロック（9方程式）</caption>
+        <thead><tr><th>モデルファイル</th><th class="wrap">目的変数</th><th class="wrap">主な説明変数</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">us_unemployment_v1</td><td class="wrap">失業率 前年差(diff12)</td><td class="wrap">米CPI(t−1) / 米実質GDP(t−1)</td></tr>
+          <tr><td class="mono">us_inflation_v1</td><td class="wrap">米CPI前年比</td><td class="wrap">WTI原油(t−1) / 米製造業景況感(t−8) / 米失業率(当期)</td></tr>
+          <tr><td class="mono">us_wage_v1</td><td class="wrap">平均時給前年比</td><td class="wrap">米失業率(t−3) / 米CPI(t−3) / FF金利(当期)</td></tr>
+          <tr><td class="mono">us_short_rate_v1</td><td class="wrap">FF金利</td><td class="wrap">米CPI(t−6) / 米失業率(当期) / GDPギャップ(t−1・循環カット)</td></tr>
+          <tr><td class="mono">us_long_rate_v1</td><td class="wrap">米10年債利回り</td><td class="wrap">米CPI(t−1) / GDPギャップ(t−1) / FF金利(当期)</td></tr>
+          <tr><td class="mono">us_manufacturing_confidence_v1</td><td class="wrap">製造業景況感(OECD BCI)</td><td class="wrap">米CPI(当期) / 米10年債前年差 / WTI原油前年比</td></tr>
+          <tr><td class="mono">us_consumption_v1</td><td class="wrap">個人消費支出</td><td class="wrap">製造業景況感(t−3) / 米失業率(当期) / 米CPI(当期)</td></tr>
+          <tr><td class="mono">us_real_gdp_yoy_v1</td><td class="wrap">実質GDP前年比</td><td class="wrap">製造業景況感(t−1) / 米失業率(当期) / 米実質政策金利(当期)</td></tr>
+          <tr><td class="mono">us_gdp_gap_v1</td><td class="wrap">GDPギャップ</td><td class="wrap">平均時給(t−3) / 米失業率(当期) / 米CPI(当期) / 米10年債(当期)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表8 ― 日本ブロック（19方程式）</caption>
+        <thead><tr><th>モデルファイル</th><th class="wrap">目的変数</th><th class="wrap">主な説明変数</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">jp_inflation_v1</td><td class="wrap">CPI前年比</td><td class="wrap">政策金利(当期) / USD/JPY(t−1) / WTI原油(t−6) / 短観DI(t−3)</td></tr>
+          <tr><td class="mono">jp_unemployment_v2</td><td class="wrap">完全失業率</td><td class="wrap">就業者数前年比(t−1) / 求人数(当期) / log(CPI+3) / 失業率(t−1・AR)</td></tr>
+          <tr><td class="mono">jp_job_openings_v1</td><td class="wrap">有効求人数</td><td class="wrap">景気ウォッチャー(t−3) / GDPギャップ(t−1)</td></tr>
+          <tr><td class="mono">jp_wage_v2</td><td class="wrap">実質賃金上昇率</td><td class="wrap">総合CPI(当期) / 営業利益(t−1) / 賃金上昇率(t−1・AR)</td></tr>
+          <tr><td class="mono">jp_employment_v1</td><td class="wrap">就業者数前年比</td><td class="wrap">営業利益(t−1) / 求人数(t−1) / GDPギャップ(t−1)</td></tr>
+          <tr><td class="mono">jp_long_rate_v2</td><td class="wrap">10年債利回り 前年差</td><td class="wrap">求人数前年比 / 政策金利前年差 / CPI(t−1) / 10年債前年差(t−1・AR)</td></tr>
+          <tr><td class="mono">jp_usd_jpy_v2</td><td class="wrap">USD/JPY</td><td class="wrap">USD/JPY(t−1・AR) / 日本実質政策金利 / 日米金利差 / 日米実質金利差 / WTI原油</td></tr>
+          <tr><td class="mono">jp_tankan_all_v1</td><td class="wrap">短観 全産業業況判断DI</td><td class="wrap">GDPギャップ(t−1) / 景気ウォッチャー(t−3) / 米製造業景況感(t−6) / 営業利益(t−1)</td></tr>
+          <tr><td class="mono">jp_export_volume_v1</td><td class="wrap">輸出数量指数</td><td class="wrap">USD/JPY(当期) / 米GDPギャップ(t−2) / 生産財在庫率(t−1)</td></tr>
+          <tr><td class="mono">jp_corporate_goods_price_v1</td><td class="wrap">企業物価指数(CGPI)</td><td class="wrap">USD/JPY(当期) / WTI原油(t−1) / 米CPI(t−1)</td></tr>
+          <tr><td class="mono">jp_economy_watcher_v2</td><td class="wrap">景気ウォッチャーDI</td><td class="wrap">求人数前年比 / 実質政策金利差 / 賃金上昇率(当期)</td></tr>
+          <tr><td class="mono">jp_consumer_sent_v1</td><td class="wrap">消費者態度指数</td><td class="wrap">賃金上昇率 / CPI / USD/JPY / 景気ウォッチャー(t−1)</td></tr>
+          <tr><td class="mono">jp_production_inventory_v1</td><td class="wrap">生産財在庫率指数</td><td class="wrap">輸出数量指数 / WTI原油(t−3) / 短観DI(t−3) / USD/JPY</td></tr>
+          <tr><td class="mono">jp_housing_starts_v1</td><td class="wrap">新設住宅着工前年比</td><td class="wrap">実質賃金(t−3) / 消費者態度指数(t−1)</td></tr>
+          <tr><td class="mono">jp_consumption_v1</td><td class="wrap">実質消費支出</td><td class="wrap">景気ウォッチャー(現状判断水準) / 実質賃金</td></tr>
+          <tr><td class="mono">jp_investment_v1</td><td class="wrap">実質設備投資前年比</td><td class="wrap">景気ウォッチャー(t−3) / 営業利益(t−1) / USD/JPY(当期)</td></tr>
+          <tr><td class="mono">jp_gdp_v1</td><td class="wrap">実質GDP前年比</td><td class="wrap">消費者態度指数(当期) / 実質消費支出(当期)</td></tr>
+          <tr><td class="mono">jp_gdp_gap_v1</td><td class="wrap">GDPギャップ</td><td class="wrap">景気ウォッチャー(t−1) / 輸出数量指数(t−1) / 米GDPギャップ(t−1)</td></tr>
+          <tr><td class="mono">jp_operating_profit_v2</td><td class="wrap">営業利益(景気動向指数C8)</td><td class="wrap">景気ウォッチャー(t−1) / GDPギャップ(t−1) / 10年債前年差(当期) / 営業利益(t−1・AR)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>使用ソフトウェアスタックは、データ処理・特徴量エンジニアリングに <span class="mono">pandas</span>・<span class="mono">numpy</span>、統計推定に <span class="mono">statsmodels</span>（OLS）と <span class="mono">scikit-learn</span>（StandardScaler）、データ取得に <span class="mono">fredapi</span>・<span class="mono">yfinance</span>・<span class="mono">requests</span>、可視化に <span class="mono">matplotlib</span>・<span class="mono">plotly</span>・<span class="mono">japanize_matplotlib</span>、営業日調整に <span class="mono">jpholiday</span>、シミュレーション結果の永続化に標準ライブラリの <span class="mono">pickle</span> をそれぞれ用いている。</p>
+  </section>
+
+  <footer>
+    <span>World EconoLink Engine ―― 技術総集編</span>
+    <span>対象: World_EconoLink_Engine_v1 (src / notebooks / models / preprocessing)</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PERIODS = [-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10];
+  var DATES = ["2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"];
+  var PRESENT = 12; // index of period=0
+
+  var DATA = {
+    jp_gdp: [0.3,0.6,0.6,0.6,-0.7,-0.7,-0.7,0.3,0.3,0.3,0.3,0.3,0.3,-1.36,-2.08,-2.45,-2.86,-3.13,-3.04,-3.02,-2.96,-2.93,-2.84],
+    jp_short_rate: [0.477,0.477,0.477,0.477,0.478,0.477,0.477,0.477,0.478,0.557,0.728,0.728,0.5,0.5,0.75,0.75,1.0,1.0,1.25,1.25,1.5,1.5,1.75],
+    us_short_rate: [4.33,4.33,4.33,4.33,4.33,4.33,4.22,4.09,3.88,3.72,3.64,3.64,3.64,3.27,3.29,3.28,3.53,3.61,3.63,3.66,3.85,3.78,3.82],
+    jp_usd_jpy: [149.62,142.30,143.78,144.52,149.23,146.79,148.60,153.90,156.28,156.41,153.16,155.86,155.86,155.72,155.44,155.16,154.72,154.28,153.53,152.63,151.57,150.52,149.31],
+    jp_gdp_gap: [0.3,0.3,0.3,0.8,0.8,0.8,0.0,0.0,0.0,0.2,0.2,0.2,0.2,0.02,-2.23,-2.24,-2.34,-2.84,-2.79,-2.73,-2.71,-2.57,-2.40]
+  };
+
+  var css = getComputedStyle(document.documentElement);
+  function tok(name){ return css.getPropertyValue(name).trim(); }
+
+  function fmt(v, unit){
+    if(unit==='yen') return v.toFixed(1)+"円";
+    if(unit==='pct') return (v>0?'+':'')+v.toFixed(2)+"%";
+    return v.toFixed(2);
+  }
+
+  function niceRange(vals){
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if(min===max){ min-=1; max+=1; }
+    var pad = (max-min)*0.16;
+    return [min-pad, max+pad];
+  }
+
+  // padding inside 380x200 viewBox
+  var M = {l:34, r:10, t:10, b:22};
+  var W = 380, H = 200;
+  var plotW = W-M.l-M.r, plotH = H-M.t-M.b;
+
+  function xAt(i){ return M.l + (i/(PERIODS.length-1))*plotW; }
+  function yAt(v, range){ return M.t + (1-(v-range[0])/(range[1]-range[0]))*plotH; }
+
+  function buildLineChart(svgId, ttId, series, opts){
+    var svg = document.getElementById(svgId);
+    var tt = document.getElementById(ttId);
+    var allVals = [];
+    series.forEach(function(s){ allVals = allVals.concat(s.data); });
+    var range = niceRange(allVals);
+    var ns = "http://www.w3.org/2000/svg";
+    function el(tag, attrs){
+      var e = document.createElementNS(ns, tag);
+      for(var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+
+    // gridlines (3 horizontal)
+    var gridColor = tok('--hairline');
+    for(var g=0; g<=2; g++){
+      var gv = range[0] + (range[1]-range[0])*g/2;
+      var gy = yAt(gv, range);
+      svg.appendChild(el('line',{x1:M.l,y1:gy,x2:W-M.r,y2:gy,stroke:gridColor,'stroke-width':1}));
+      var lab = el('text',{x:4,y:gy+3,'font-size':8.5,fill:tok('--muted')});
+      lab.textContent = gv.toFixed(1);
+      svg.appendChild(lab);
+    }
+
+    // present vertical line
+    var px = xAt(PRESENT);
+    svg.appendChild(el('line',{x1:px,y1:M.t,x2:px,y2:H-M.b,stroke:tok('--rule'),'stroke-width':1,'stroke-dasharray':'2 3'}));
+
+    // x axis a few labels
+    [0, PRESENT, PERIODS.length-1].forEach(function(i){
+      var t = el('text',{x:xAt(i), y:H-6, 'font-size':8.5, fill:tok('--muted'), 'text-anchor': i===0?'start':(i===PERIODS.length-1?'end':'middle')});
+      t.textContent = DATES[i];
+      svg.appendChild(t);
+    });
+
+    series.forEach(function(s){
+      var pastPts = [], futPts = [];
+      for(var i=0;i<PERIODS.length;i++){
+        var pt = [xAt(i), yAt(s.data[i], range)];
+        if(i<=PRESENT) pastPts.push(pt);
+        if(i>=PRESENT) futPts.push(pt);
+      }
+      function pathFrom(pts){ return pts.map(function(p,idx){return (idx===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '); }
+      svg.appendChild(el('path',{d:pathFrom(pastPts), fill:'none', stroke:s.color, 'stroke-width':1.8}));
+      svg.appendChild(el('path',{d:pathFrom(futPts), fill:'none', stroke:s.color, 'stroke-width':1.8, 'stroke-dasharray':'4 3'}));
+      // present marker
+      svg.appendChild(el('circle',{cx:xAt(PRESENT), cy:yAt(s.data[PRESENT],range), r:2.6, fill:s.color}));
+    });
+
+    // hover layer
+    var hoverLine = el('line',{x1:0,y1:M.t,x2:0,y2:H-M.b,stroke:tok('--muted'),'stroke-width':1,opacity:0});
+    svg.appendChild(hoverLine);
+    var dots = series.map(function(s){
+      var d = el('circle',{r:3,fill:s.color,opacity:0});
+      svg.appendChild(d);
+      return d;
+    });
+    var capture = el('rect',{x:M.l,y:0,width:plotW,height:H,fill:'transparent'});
+    svg.appendChild(capture);
+
+    capture.addEventListener('mousemove', function(e){
+      var rect = svg.getBoundingClientRect();
+      var scaleX = W/rect.width;
+      var mx = (e.clientX-rect.left)*scaleX;
+      var i = Math.round((mx-M.l)/plotW*(PERIODS.length-1));
+      i = Math.max(0, Math.min(PERIODS.length-1, i));
+      var hx = xAt(i);
+      hoverLine.setAttribute('x1',hx); hoverLine.setAttribute('x2',hx); hoverLine.setAttribute('opacity',0.5);
+      var lines = [DATES[i] + (i<=PRESENT?'（実績）':'（予測）')];
+      series.forEach(function(s, idx){
+        dots[idx].setAttribute('cx', hx);
+        dots[idx].setAttribute('cy', yAt(s.data[i], range));
+        dots[idx].setAttribute('opacity', 1);
+        lines.push((s.label?s.label+': ':'') + fmt(s.data[i], opts.unit));
+      });
+      tt.innerHTML = lines.join('<br>');
+      tt.style.opacity = 1;
+      var svgRect = svg.getBoundingClientRect();
+      var leftPx = svgRect.left - svg.parentElement.getBoundingClientRect().left + hx/W*svgRect.width;
+      var topPx = svgRect.top - svg.parentElement.getBoundingClientRect().top + (M.t+10);
+      tt.style.left = leftPx+'px';
+      tt.style.top = topPx+'px';
+    });
+    capture.addEventListener('mouseleave', function(){
+      hoverLine.setAttribute('opacity',0);
+      dots.forEach(function(d){ d.setAttribute('opacity',0); });
+      tt.style.opacity = 0;
+    });
+  }
+
+  function buildBarChart(svgId, ttId, data, opts){
+    var svg = document.getElementById(svgId);
+    var tt = document.getElementById(ttId);
+    var range = niceRange(data.concat([0]));
+    var ns = "http://www.w3.org/2000/svg";
+    function el(tag, attrs){
+      var e = document.createElementNS(ns, tag);
+      for(var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var gridColor = tok('--hairline');
+    for(var g=0; g<=2; g++){
+      var gv = range[0] + (range[1]-range[0])*g/2;
+      var gy = yAt(gv, range);
+      svg.appendChild(el('line',{x1:M.l,y1:gy,x2:W-M.r,y2:gy,stroke:gridColor,'stroke-width':1}));
+      var lab = el('text',{x:4,y:gy+3,'font-size':8.5,fill:tok('--muted')});
+      lab.textContent = gv.toFixed(1);
+      svg.appendChild(lab);
+    }
+    var y0 = yAt(0, range);
+    svg.appendChild(el('line',{x1:M.l,y1:y0,x2:W-M.r,y2:y0,stroke:tok('--rule'),'stroke-width':1}));
+    var px = xAt(PRESENT);
+    svg.appendChild(el('line',{x1:px,y1:M.t,x2:px,y2:H-M.b,stroke:tok('--rule'),'stroke-width':1,'stroke-dasharray':'2 3'}));
+
+    [0, PRESENT, PERIODS.length-1].forEach(function(i){
+      var t = el('text',{x:xAt(i), y:H-6, 'font-size':8.5, fill:tok('--muted'), 'text-anchor': i===0?'start':(i===PERIODS.length-1?'end':'middle')});
+      t.textContent = DATES[i];
+      svg.appendChild(t);
+    });
+
+    var bw = plotW/PERIODS.length*0.6;
+    var bars = [];
+    for(var i=0;i<PERIODS.length;i++){
+      var v = data[i];
+      var y = yAt(v, range);
+      var top = Math.min(y, y0), h = Math.abs(y-y0);
+      var isPast = i<PRESENT;
+      var color = v>=0 ? tok('--up') : tok('--down');
+      var bar = el('rect',{x:xAt(i)-bw/2, y:top, width:bw, height:Math.max(h,1), fill:color, opacity: isPast?0.45:0.9, rx:1});
+      svg.appendChild(bar);
+      bars.push(bar);
+    }
+    var hoverLine = el('line',{x1:0,y1:M.t,x2:0,y2:H-M.b,stroke:tok('--muted'),'stroke-width':1,opacity:0});
+    svg.appendChild(hoverLine);
+    var capture = el('rect',{x:M.l,y:0,width:plotW,height:H,fill:'transparent'});
+    svg.appendChild(capture);
+    capture.addEventListener('mousemove', function(e){
+      var rect = svg.getBoundingClientRect();
+      var scaleX = W/rect.width;
+      var mx = (e.clientX-rect.left)*scaleX;
+      var i = Math.round((mx-M.l)/plotW*(PERIODS.length-1));
+      i = Math.max(0, Math.min(PERIODS.length-1, i));
+      var hx = xAt(i);
+      hoverLine.setAttribute('x1',hx); hoverLine.setAttribute('x2',hx); hoverLine.setAttribute('opacity',0.5);
+      tt.innerHTML = DATES[i] + (i<=PRESENT?'（実績）':'（予測）') + '<br>GDPギャップ: ' + fmt(data[i],'pct');
+      tt.style.opacity = 1;
+      var svgRect = svg.getBoundingClientRect();
+      var leftPx = svgRect.left - svg.parentElement.getBoundingClientRect().left + hx/W*svgRect.width;
+      var topPx = svgRect.top - svg.parentElement.getBoundingClientRect().top + (M.t+10);
+      tt.style.left = leftPx+'px';
+      tt.style.top = topPx+'px';
+    });
+    capture.addEventListener('mouseleave', function(){
+      hoverLine.setAttribute('opacity',0);
+      tt.style.opacity = 0;
+    });
+  }
+
+  function init(){
+    buildLineChart('c1','tt1',[{data:DATA.jp_gdp, color:tok('--jp'), label:'JP GDP'}], {unit:'pct'});
+    buildLineChart('c2','tt2',[
+      {data:DATA.jp_short_rate, color:tok('--jp'), label:'日本'},
+      {data:DATA.us_short_rate, color:tok('--us'), label:'米国'}
+    ], {unit:'raw'});
+    buildLineChart('c3','tt3',[{data:DATA.jp_usd_jpy, color:tok('--jp'), label:'USD/JPY'}], {unit:'yen'});
+    buildBarChart('c4','tt4', DATA.jp_gdp_gap, {unit:'pct'});
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
